@@ -25,8 +25,8 @@ namespace Arena.Level
         public int EnemyCount => enemyCount;
         public int DiedEnemies => diedEnemies;
 
-        public Action onWave;
-        public Action onDieEnemy;
+        public event Action OnWave;
+        public event Action OnDieEnemy;
         
         private void Start()
         {
@@ -51,7 +51,7 @@ namespace Arena.Level
                 waveFinished = false;
                 diedEnemies = 0;
                 waveCount++;
-                onWave.SafeInvoke();
+                OnWave.SafeInvoke();
                 yield return new WaitForSeconds(settings.TimeBetweenWaveInSeconds);
                 yield return SpawnEnemies();
                 yield return new WaitWhile(() => !waveFinished);
@@ -77,7 +77,7 @@ namespace Arena.Level
             Destroy(entity.gameObject);
             diedEnemies++;
             waveFinished = diedEnemies == enemyCount;
-            onDieEnemy.SafeInvoke();
+            OnDieEnemy.SafeInvoke();
         }
 
         private void ApplyAllModifiers()

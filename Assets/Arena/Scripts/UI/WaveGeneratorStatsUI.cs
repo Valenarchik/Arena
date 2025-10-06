@@ -14,14 +14,14 @@ namespace Arena.UI
 
         private void OnEnable()
         {
-            waveGenerator.onWave += OnWave;
-            waveGenerator.onDieEnemy += OnDieEnemy;
+            waveGenerator.OnWave += OnWave;
+            waveGenerator.OnDieEnemy += OnDieEnemy;
         }
 
         private void OnDisable()
         {
-            waveGenerator.onWave -= OnWave;
-            waveGenerator.onDieEnemy -= OnDieEnemy;
+            waveGenerator.OnWave -= OnWave;
+            waveGenerator.OnDieEnemy -= OnDieEnemy;
         }
 
         private void OnWave()
